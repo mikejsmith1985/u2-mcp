@@ -1,5 +1,8 @@
 # Where this appears: a pull request's "Hard rules" check, and its run page under Actions.
 # What it does: fails a pull request that breaks one of the rules in the "Hard rules" section of CLAUDE.md.
+# The same file is shared by many repositories, so this project's style rules don't apply to it.
+# ruff: noqa
+# fmt: off
 """Only what the pull request adds is checked, so older files never block new work."""
 import fnmatch
 import os
