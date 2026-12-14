@@ -1,0 +1,9 @@
+#!/bin/sh
+# Where this appears: in the terminal, when a commit is refused.
+# What it does: refuses a commit message that breaks the first hard rule in CLAUDE.md.
+
+# Hard rule: a commit message never mentions Claude or Anthropic.
+if [ -f "$1" ] && sed '/^# -* >8 -*$/,$d' "$1" | grep -v '^#' | grep -qiE 'claude|anthropic'; then
+  echo "commit-msg: refused - the message mentions Claude or Anthropic. Remove that line and commit again." >&2
+  exit 1
+fi
